@@ -62,6 +62,12 @@ android {
 }
 
 dependencies {
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("CVE-2026-102554 affects transitive Guava in CameraX and Media3")
+        }
+    }
+
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.google.material)
     implementation(libs.google.barcode)

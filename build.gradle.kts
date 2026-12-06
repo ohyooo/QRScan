@@ -4,6 +4,16 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
 
+buildscript {
+    dependencies {
+        constraints {
+            add("classpath", "com.google.guava:guava:33.7.2-jre") {
+                because("CVE-2026-102554 affects transitive Guava in Android build tools")
+            }
+        }
+    }
+}
+
 plugins {
     alias(libs.plugins.agp) apply false
     alias(libs.plugins.ks) apply false
